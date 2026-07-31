@@ -9,7 +9,7 @@ const projects = [
     tagline: "See exactly where your reps lose deals. Live AI buyer calls, then a precise diagnosis of every missed moment.",
     description:
       "Built a multi-agent system where specialized LLMs handle scenario generation, persona simulation, real-time coaching feedback, and progress tracking. The roleplay is just the vehicle; the value is the diagnosis, delivered at a fraction of the cost of human coaching.",
-    link: "https://plimsoll.ai",
+    link: "https://www.useplimsoll.com",
     icon: Mic2,
     image: "/plimsoll-screenshot.png",
     stats: [

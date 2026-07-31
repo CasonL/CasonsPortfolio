@@ -7,7 +7,7 @@ export const projects = [
     tagline: "See exactly where your reps lose deals. Live AI buyer calls, then a precise diagnosis of every missed moment.",
     description:
       "A multi-agent voice system where separate models handle the live buyer persona, the coach, scenario generation, and post-call feedback. The call generates the signal; the feedback engine turns that signal into a specific, actionable diagnosis. Built with Python/Flask, orchestrated on Render, and proxied through Netlify serverless functions.",
-    link: "https://plimsoll.ai",
+    link: "https://www.useplimsoll.com",
     icon: Mic2,
     image: "/plimsoll-screenshot.png",
     stats: [
