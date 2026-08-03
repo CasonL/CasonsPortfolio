@@ -24,15 +24,36 @@ export function Hero({ setBackgroundPaused }: { setBackgroundPaused?: (paused: b
     });
   }, [scrollYProgress, setBackgroundPaused]);
 
+  // Mobile scroll-snap: toggle CSS scroll-snap on the html element while hero is in view
+  useEffect(() => {
+    return scrollYProgress.on("change", (v) => {
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        document.documentElement.style.scrollSnapType =
+          v > 0 && v < 1 ? "y mandatory" : "";
+      }
+    });
+  }, [scrollYProgress]);
+
+  // Clean up scroll-snap on unmount
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.scrollSnapType = "";
+    };
+  }, []);
+
   function scrollToWork() {
     const work = document.getElementById("work");
     if (!work) return;
 
+    // On mobile, use native smooth scroll
     if (window.innerWidth < 768) {
-      setTimeout(() => work.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      const scrollEl = document.scrollingElement || document.documentElement;
+      const target = work.getBoundingClientRect().top + scrollEl.scrollTop;
+      window.scrollTo({ top: target, behavior: "smooth" });
       return;
     }
 
+    // Desktop: rAF-driven auto-scroll for precise duration control
     const scrollEl = document.scrollingElement || document.documentElement;
     const start = scrollEl.scrollTop;
     const target = work.getBoundingClientRect().top + start;
@@ -108,11 +129,24 @@ export function Hero({ setBackgroundPaused }: { setBackgroundPaused?: (paused: b
   );
 
   const depthButtonMobile = (
-    <span className="inline text-cream-100" style={{ textShadow: "0 4px 0 #c17a4b" }}>depth</span>
+    <span
+      onClick={scrollToWork}
+      className="pointer-events-auto inline cursor-pointer text-cream-100"
+      style={{ textShadow: "0 4px 0 #c17a4b" }}
+    >
+      depth
+    </span>
   );
 
   return (
-    <div ref={ref} className="relative h-[1000vh]">
+    <div ref={ref} className="relative h-[800vh] md:h-[1000vh]">
+      {/* Mobile scroll-snap points at stage midpoints */}
+      <div className="pointer-events-none absolute left-0 top-0 z-20 h-px w-full md:hidden" style={{ scrollSnapAlign: "start", scrollSnapStop: "always" }} />
+      <div className="pointer-events-none absolute left-0 z-20 h-px w-full md:hidden" style={{ top: "10.5vh", scrollSnapAlign: "start", scrollSnapStop: "always" }} />
+      <div className="pointer-events-none absolute left-0 z-20 h-px w-full md:hidden" style={{ top: "95.5vh", scrollSnapAlign: "start", scrollSnapStop: "always" }} />
+      <div className="pointer-events-none absolute left-0 z-20 h-px w-full md:hidden" style={{ top: "244.5vh", scrollSnapAlign: "start", scrollSnapStop: "always" }} />
+      <div className="pointer-events-none absolute left-0 z-20 h-px w-full md:hidden" style={{ top: "394.5vh", scrollSnapAlign: "start", scrollSnapStop: "always" }} />
+      <div className="pointer-events-none absolute left-0 z-20 h-px w-full md:hidden" style={{ top: "640vh", scrollSnapAlign: "start" }} />
       <section className="sticky top-0 flex h-screen w-full flex-col items-center justify-center px-6 md:px-12">
         <div className="relative z-10 mx-auto h-[60vh] w-full max-w-5xl overflow-hidden">
 
