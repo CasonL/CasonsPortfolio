@@ -25,7 +25,7 @@ export function TechProjects() {
   return (
     <section id="projects" className="relative z-10 px-6 py-32 md:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-20 max-w-3xl">
+        <div className="mx-auto mb-20 max-w-3xl text-center">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-sage-500">
             Projects
           </p>
@@ -39,7 +39,7 @@ export function TechProjects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-8 lg:grid-cols-2"
+          className="mx-auto grid max-w-3xl gap-8"
         >
           {projects.map((project) => {
             const Icon = project.icon;

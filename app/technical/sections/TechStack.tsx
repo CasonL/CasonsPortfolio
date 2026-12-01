@@ -14,8 +14,8 @@ const stack = [
     category: "Backend & frameworks",
     items: [
       { name: "Flask", used: "Plimsoll main API on Render" },
-      { name: "Next.js 16 (App Router)", used: "Resume Builder frontend and API routes" },
-      { name: "React 19", used: "Component UI for both products" },
+      { name: "Next.js 16 (App Router)", used: "Portfolio site frontend" },
+      { name: "React 19", used: "Component UI for the frontend" },
       { name: "SQLAlchemy + Flask-Migrate", used: "ORM and migrations for Plimsoll" }
     ],
   },
@@ -24,15 +24,13 @@ const stack = [
     items: [
       { name: "PostgreSQL", used: "Production database for Plimsoll" },
       { name: "SQLite", used: "Local dev and in-memory testing for Plimsoll" },
-      { name: "Supabase", used: "Auth, Postgres, and user data for Resume Builder" },
-      { name: "crypto-js", used: "Encrypts stored resume data" },
     ],
   },
   {
     category: "AI / LLMs",
     items: [
-      { name: "OpenAI GPT-4o", used: "Persona generation, resume writing, chat, vision trimming" },
-      { name: "Anthropic Claude", used: "Alternative LLM in Plimsoll; resume chat assistant" }
+      { name: "OpenAI GPT-4o", used: "Persona generation, coaching, and feedback" },
+      { name: "Anthropic Claude", used: "Alternative LLM in Plimsoll" }
     ],
   },
   {
@@ -47,15 +45,6 @@ const stack = [
     items: [
       { name: "Render", used: "Plimsoll Flask app hosting" },
       { name: "Netlify", used: "Portfolio site and serverless key proxies" },
-      { name: "Vercel", used: "Resume Builder deployment" },
-    ],
-  },
-  {
-    category: "Payments & parsing",
-    items: [
-      { name: "Stripe", used: "Resume Builder credits and billing" },
-      { name: "pdfjs-dist, unpdf, mammoth", used: "PDF and DOCX parsing" },
-      { name: "html2canvas + @napi-rs/canvas", used: "Resume preview generation" },
     ],
   },
 ];
