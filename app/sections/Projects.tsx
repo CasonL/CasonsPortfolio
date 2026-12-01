@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mic2, FileText } from "lucide-react";
+import { Mic2 } from "lucide-react";
 
 const projects = [
   {
@@ -11,25 +11,11 @@ const projects = [
       "Built a multi-agent system where specialized LLMs handle scenario generation, persona simulation, real-time coaching feedback, and progress tracking. The roleplay is just the vehicle; the value is the diagnosis, delivered at a fraction of the cost of human coaching.",
     link: "https://www.useplimsoll.com",
     icon: Mic2,
-    image: "/plimsoll-screenshot.png",
+    image: "/plimsoll-background.png",
     stats: [
       { label: "Focus", value: "Sales diagnosis via AI roleplay" },
       { label: "Architecture", value: "Multi-agent LLM orchestration" },
       { label: "Outcome", value: "Scalable, human-like training" },
-    ],
-  },
-  {
-    title: "AI Resume Builder",
-    tagline: "Tailored resumes for any job description in under a minute.",
-    description:
-      "An AI-native workflow that parses a job description, extracts what actually matters, and rewrites a resume to match. Not by stuffing keywords, but by telling a coherent story. Designed for speed, precision, and human confidence.",
-    link: "https://resume-builder-six-kohl.vercel.app/",
-    icon: FileText,
-    image: "/resume-screenshot.png",
-    stats: [
-      { label: "Focus", value: "AI-powered job matching" },
-      { label: "Architecture", value: "Document generation + LLM reasoning" },
-      { label: "Outcome", value: "Minute-level turnaround" },
     ],
   },
 ];
@@ -55,7 +41,7 @@ export function Projects() {
   return (
     <section id="work" className="relative z-10 px-6 py-32 md:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-20 max-w-3xl">
+        <div className="mx-auto mb-20 max-w-3xl text-center">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-sage-500">
             Selected work
           </p>
@@ -69,7 +55,7 @@ export function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-8 lg:grid-cols-2"
+          className="mx-auto grid max-w-3xl gap-8"
         >
           {projects.map((project) => {
             const Icon = project.icon;
